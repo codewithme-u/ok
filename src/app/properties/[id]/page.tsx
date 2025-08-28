@@ -16,7 +16,8 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 
 
-export default function PropertyDetailPage({ params }: { params: { id: string } }) {
+export default function PropertyDetailPage({ params: paramsPromise }: { params: { id: string } }) {
+  const params = React.use(paramsPromise as unknown as Promise<{ id: string }>);
   const property = getPropertyById(params.id);
   const [checkInDate, setCheckInDate] = React.useState<Date | undefined>();
   const [checkOutDate, setCheckOutDate] = React.useState<Date | undefined>();
