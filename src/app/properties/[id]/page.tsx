@@ -3,7 +3,11 @@
 import * as React from 'react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Star, MapPin, Bed, Bath, Milestone, User, Calendar, MessageSquare, Users } from 'lucide-react';
+import { Star, MapPin, Bed, Bath, Milestone, User, Calendar, MessageSquare, Send } from 'lucide-react';
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { formatDistanceToNow } from 'date-fns';
 
 import { getPropertyById } from '@/lib/mock-data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,6 +18,18 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { DatePicker } from '@/components/ui/date-picker';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+import type { Review } from '@/lib/types';
+
+
+const reviewSchema = z.object({
+  rating: z.number().min(1, "Rating is required").max(5),
+  comment: z.string().min(10, "Comment must be at least 10 characters long."),
+});
+
+type ReviewFormData = z.infer<typeof reviewSchema>;
 
 
 export default function PropertyDetailPage({ params: paramsPromise }: { params: { id: string } }) {
@@ -21,6 +37,47 @@ export default function PropertyDetailPage({ params: paramsPromise }: { params: 
   const property = getPropertyById(params.id);
   const [checkInDate, setCheckInDate] = React.useState<Date | undefined>();
   const [checkOutDate, setCheckOutDate] = React.useState<Date | undefined>();
+  const { toast } = useToast();
+
+  const { register, handleSubmit, control, setValue, formState: { errors }, reset } = useForm<ReviewFormData>({
+      resolver: zodResolver(reviewSchema),
+      defaultValues: { rating: 0, comment: "" },
+  });
+  
+  const [hoveredRating, setHoveredRating] = React.useState(0);
+  const [reviews, setReviews] = React.useState<Review[]>(property?.reviews || []);
+
+  const handleReviewSubmit = async (data: ReviewFormData) => {
+    try {
+      const response = await fetch(`/api/properties/${property?.id}/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to submit review');
+      }
+      
+      const newReview = await response.json();
+
+      // Optimistically update UI
+      setReviews(prevReviews => [newReview.review, ...prevReviews]);
+
+      toast({
+        title: "Review Submitted",
+        description: "Thank you for your feedback!",
+      });
+      reset();
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Submission Failed",
+        description: error.message,
+      });
+    }
+  };
 
 
   if (!property) {
@@ -37,7 +94,7 @@ export default function PropertyDetailPage({ params: paramsPromise }: { params: 
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
               <span className="font-semibold">{property.rating}</span>
-              <span className="text-sm">({property.reviews} reviews)</span>
+              <span className="text-sm">({property.reviewsCount} reviews)</span>
             </div>
             <div className="flex items-center">
               <MapPin className="w-4 h-4 mr-1" />
@@ -90,6 +147,89 @@ export default function PropertyDetailPage({ params: paramsPromise }: { params: 
                     <span className="text-sm">{amenity.name}</span>
                   </div>
                 ))}
+              </CardContent>
+            </Card>
+
+            {/* Reviews Section */}
+            <Card className="mt-8">
+              <CardHeader>
+                <CardTitle>Reviews ({reviews.length})</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {reviews.map(review => (
+                  <div key={review.id} className="flex space-x-4">
+                    <Avatar>
+                      <AvatarImage src={review.user.avatar} alt={review.user.name} />
+                      <AvatarFallback>{review.user.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <p className="font-semibold">{review.user.name}</p>
+                          <p className="text-xs text-muted-foreground">{formatDistanceToNow(new Date(review.date), { addSuffix: true })}</p>
+                        </div>
+                        <div className="flex items-center">
+                          {[1, 2, 3, 4, 5].map(star => (
+                            <Star key={star} className={cn("w-4 h-4", star <= review.rating ? "text-yellow-500 fill-yellow-500" : "text-gray-300")} />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="mt-2 text-sm text-foreground/80">{review.comment}</p>
+                    </div>
+                  </div>
+                ))}
+                {reviews.length === 0 && <p className="text-muted-foreground text-sm">No reviews yet. Be the first to leave one!</p>}
+              </CardContent>
+            </Card>
+
+            {/* Leave a Review Form */}
+             <Card className="mt-8">
+              <CardHeader>
+                <CardTitle>Leave a Review</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit(handleReviewSubmit)} className="space-y-4">
+                  <div>
+                    <Label>Rating</Label>
+                    <Controller
+                      name="rating"
+                      control={control}
+                      render={({ field }) => (
+                        <div className="flex items-center gap-1 mt-1" onMouseLeave={() => setHoveredRating(0)}>
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star
+                              key={star}
+                              className={cn(
+                                "w-6 h-6 cursor-pointer transition-colors",
+                                star <= (hoveredRating || field.value)
+                                  ? "text-yellow-400 fill-yellow-400"
+                                  : "text-gray-300"
+                              )}
+                              onClick={() => setValue("rating", star, { shouldValidate: true })}
+                              onMouseEnter={() => setHoveredRating(star)}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    />
+                    {errors.rating && <p className="text-sm text-destructive mt-1">{errors.rating.message}</p>}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="comment">Comment</Label>
+                    <Textarea
+                      id="comment"
+                      placeholder="Share your experience with this property..."
+                      {...register("comment")}
+                      className="mt-1"
+                    />
+                    {errors.comment && <p className="text-sm text-destructive mt-1">{errors.comment.message}</p>}
+                  </div>
+                  <Button type="submit" className="w-full sm:w-auto">
+                    <Send className="mr-2 h-4 w-4" />
+                    Submit Review
+                  </Button>
+                </form>
               </CardContent>
             </Card>
 

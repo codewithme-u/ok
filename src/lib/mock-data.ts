@@ -1,9 +1,11 @@
-import type { Property } from '@/lib/types';
+import type { Property, Review } from '@/lib/types';
 import { Wifi, Car, UtensilsCrossed, Tv, Wind, Refrigerator, Dumbbell, PawPrint } from 'lucide-react';
 
 const users = {
   seller1: { id: 'seller1', name: 'Ramesh K.', avatar: 'https://picsum.photos/seed/seller1/100/100', role: 'SELLER' as const },
   seller2: { id: 'seller2', name: 'Sita P.', avatar: 'https://picsum.photos/seed/seller2/100/100', role: 'SELLER' as const },
+  customer1: { id: 'customer1', name: 'Liam Johnson', avatar: 'https://picsum.photos/seed/user1/100/100', role: 'CUSTOMER' as const},
+  customer2: { id: 'customer2', name: 'Olivia Smith', avatar: 'https://picsum.photos/seed/user2/100/100', role: 'CUSTOMER' as const},
 };
 
 const amenities = {
@@ -16,6 +18,35 @@ const amenities = {
   gym: { id: '7', name: 'Gym', icon: Dumbbell },
   pets: { id: '8', name: 'Pet Friendly', icon: PawPrint },
 };
+
+const reviews: { [key: string]: Review[] } = {
+  '1': [
+    {
+      id: 'rev1',
+      user: users.customer1,
+      rating: 5,
+      comment: 'Absolutely stunning apartment with modern amenities. The view from the balcony is breathtaking. The host was very responsive and helpful. Highly recommended!',
+      date: '2023-10-15T10:00:00Z',
+    },
+    {
+      id: 'rev2',
+      user: users.customer2,
+      rating: 4,
+      comment: 'Great location and a very comfortable stay. The apartment was clean and well-maintained. Just a minor issue with the water pressure, but it was fixed promptly.',
+      date: '2023-09-20T14:30:00Z',
+    },
+  ],
+   '2': [
+    {
+      id: 'rev3',
+      user: users.customer1,
+      rating: 5,
+      comment: 'Perfect house for a family. The garden is lovely and our kids enjoyed playing there. The neighborhood is very quiet and safe.',
+      date: '2024-01-10T18:00:00Z',
+    }
+  ]
+};
+
 
 const properties: Property[] = [
   {
@@ -35,7 +66,8 @@ const properties: Property[] = [
     images: ['https://picsum.photos/seed/prop1-1/800/600', 'https://picsum.photos/seed/prop1-2/800/600', 'https://picsum.photos/seed/prop1-3/800/600'],
     amenities: [amenities.wifi, amenities.parking, amenities.kitchen, amenities.ac, amenities.tv],
     rating: 4.8,
-    reviews: 23,
+    reviewsCount: 23,
+    reviews: reviews['1'] || [],
   },
   {
     id: '2',
@@ -54,7 +86,8 @@ const properties: Property[] = [
     images: ['https://picsum.photos/seed/prop2-1/800/600', 'https://picsum.photos/seed/prop2-2/800/600', 'https://picsum.photos/seed/prop2-3/800/600'],
     amenities: [amenities.parking, amenities.kitchen, amenities.pets, amenities.wifi],
     rating: 4.5,
-    reviews: 15,
+    reviewsCount: 15,
+    reviews: reviews['2'] || [],
   },
   {
     id: '3',
@@ -73,7 +106,8 @@ const properties: Property[] = [
     images: ['https://picsum.photos/seed/prop3-1/800/600', 'https://picsum.photos/seed/prop3-2/800/600'],
     amenities: [amenities.wifi, amenities.kitchen, amenities.fridge],
     rating: 4.9,
-    reviews: 31,
+    reviewsCount: 31,
+    reviews: [],
   },
   {
     id: '4',
@@ -92,7 +126,8 @@ const properties: Property[] = [
     images: ['https://picsum.photos/seed/prop4-1/800/600', 'https://picsum.photos/seed/prop4-2/800/600', 'https://picsum.photos/seed/prop4-3/800/600', 'https://picsum.photos/seed/prop4-4/800/600'],
     amenities: [amenities.wifi, amenities.parking, amenities.ac, amenities.tv, amenities.gym],
     rating: 4.7,
-    reviews: 18,
+    reviewsCount: 18,
+    reviews: [],
   },
     {
     id: '5',
@@ -111,7 +146,8 @@ const properties: Property[] = [
     images: ['https://picsum.photos/seed/prop5-1/800/600', 'https://picsum.photos/seed/prop5-2/800/600'],
     amenities: [amenities.wifi, amenities.kitchen],
     rating: 4.6,
-    reviews: 25,
+    reviewsCount: 25,
+    reviews: [],
   },
   {
     id: '6',
@@ -130,7 +166,8 @@ const properties: Property[] = [
     images: ['https://picsum.photos/seed/prop6-1/800/600'],
     amenities: [amenities.parking, amenities.kitchen],
     rating: 4.2,
-    reviews: 9,
+    reviewsCount: 9,
+    reviews: [],
   }
 ];
 

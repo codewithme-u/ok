@@ -52,7 +52,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
              <div className="flex items-center gap-1">
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500"/>
                 <span className="font-semibold">{property.rating}</span>
-                <span className="text-xs text-muted-foreground">({property.reviews})</span>
+                <span className="text-xs text-muted-foreground">({property.reviewsCount})</span>
             </div>
         </CardFooter>
       </Card>

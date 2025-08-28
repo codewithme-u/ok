@@ -17,6 +17,19 @@ export type Amenity = {
   icon: LucideIcon;
 };
 
+export type Review = {
+  id: string;
+  user: {
+    id: string;
+    name: string;
+    avatar: string;
+  };
+  rating: number; // 1-5
+  comment: string;
+  date: string; // ISO date string
+};
+
+
 export type Property = {
   id: string;
   title: string;
@@ -34,5 +47,6 @@ export type Property = {
   images: string[];
   amenities: Amenity[];
   rating: number;
-  reviews: number;
+  reviewsCount: number;
+  reviews: Review[];
 };
