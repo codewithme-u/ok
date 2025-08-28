@@ -1,8 +1,10 @@
+import Link from "next/link";
 import {
   File,
   ListFilter,
   MoreHorizontal,
   PlusCircle,
+  MessageSquare,
 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -131,6 +133,7 @@ export default function DashboardBookingsPage() {
                           <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
                             <DropdownMenuItem>View Details</DropdownMenuItem>
+                            <DropdownMenuItem><Link href="/dashboard/chat/1" className="flex items-center w-full"><MessageSquare className="mr-2 h-4 w-4"/>Chat</Link></DropdownMenuItem>
                             <DropdownMenuItem>Approve</DropdownMenuItem>
                             <DropdownMenuItem className="text-destructive">Decline</DropdownMenuItem>
                           </DropdownMenuContent>

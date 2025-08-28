@@ -13,6 +13,7 @@ import {
   Building2,
   CalendarCheck,
   Menu,
+  MessageSquare,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,7 @@ const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
   { href: '/dashboard/properties', icon: Building2, label: 'Properties', badge: 3 },
   { href: '/dashboard/bookings', icon: CalendarCheck, label: 'Bookings', badge: 6 },
+  { href: '/dashboard/chat/1', icon: MessageSquare, label: 'Chat' },
   { href: '/dashboard/analytics', icon: LineChart, label: 'Analytics' },
 ];
 
