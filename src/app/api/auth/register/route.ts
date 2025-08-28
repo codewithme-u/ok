@@ -22,11 +22,6 @@ export async function POST(request: Request) {
 
     const { email, password, firstName, lastName, role } = validation.data;
 
-    const existingUser = false; // Replace with actual check
-    if (existingUser) {
-      return NextResponse.json({ message: 'User already exists' }, { status: 409 });
-    }
-
     const newUser = await createUser({
       email,
       password,
@@ -39,7 +34,10 @@ export async function POST(request: Request) {
     const { password: _, ...userWithoutPassword } = newUser;
 
     return NextResponse.json({ user: userWithoutPassword, message: 'User created successfully' }, { status: 201 });
-  } catch (error) {
+  } catch (error: any) {
+    if (error.message?.includes('already exists')) {
+        return NextResponse.json({ message: 'User with this email already exists' }, { status: 409 });
+    }
     console.error(error);
     return NextResponse.json({ message: 'Internal Server Error' }, { status: 500 });
   }
