@@ -22,6 +22,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import type { Review } from '@/lib/types';
+import { AmenityIcon } from '@/components/amenity-icon';
 
 
 const reviewSchema = z.object({
@@ -143,7 +144,7 @@ export default function PropertyDetailPage({ params: paramsPromise }: { params: 
               <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {property.amenities.map(amenity => (
                   <div key={amenity.id} className="flex items-center">
-                    <amenity.icon className="h-5 w-5 mr-3 text-primary" />
+                    <AmenityIcon iconName={amenity.icon} className="h-5 w-5 mr-3 text-primary" />
                     <span className="text-sm">{amenity.name}</span>
                   </div>
                 ))}

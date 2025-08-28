@@ -14,7 +14,7 @@ export type User = {
 export type Amenity = {
   id: string;
   name: string;
-  icon: LucideIcon;
+  icon: string;
 };
 
 export type Review = {

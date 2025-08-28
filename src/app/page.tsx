@@ -7,21 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { getFeaturedProperties } from '@/lib/mock-data';
 import { Card, CardContent } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-
-const PropertyCard = dynamic(() => import('@/components/property-card').then(mod => mod.PropertyCard), {
-  loading: () => (
-      <div className="flex flex-col space-y-3">
-        <Skeleton className="h-[200px] w-full rounded-xl" />
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-3/4" />
-          <Skeleton className="h-4 w-1/2" />
-        </div>
-      </div>
-  ),
-  ssr: false,
-});
-
+import { FeaturedProperties } from '@/components/featured-properties';
 
 export default function Home() {
   const featuredProperties = getFeaturedProperties();
@@ -76,11 +62,7 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
-            ))}
-          </div>
+          <FeaturedProperties properties={featuredProperties} />
         </div>
       </section>
     </div>

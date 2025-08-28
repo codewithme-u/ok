@@ -1,5 +1,4 @@
 import type { Property, Review } from '@/lib/types';
-import { Wifi, Car, UtensilsCrossed, Tv, Wind, Refrigerator, Dumbbell, PawPrint } from 'lucide-react';
 
 const users = {
   seller1: { id: 'seller1', name: 'Ramesh K.', avatar: 'https://picsum.photos/seed/seller1/100/100', role: 'SELLER' as const },
@@ -9,14 +8,14 @@ const users = {
 };
 
 const amenities = {
-  wifi: { id: '1', name: 'Wi-Fi', icon: Wifi },
-  parking: { id: '2', name: 'Parking', icon: Car },
-  kitchen: { id: '3', name: 'Kitchen', icon: UtensilsCrossed },
-  tv: { id: '4', name: 'TV', icon: Tv },
-  ac: { id: '5', name: 'Air Conditioning', icon: Wind },
-  fridge: { id: '6', name: 'Refrigerator', icon: Refrigerator },
-  gym: { id: '7', name: 'Gym', icon: Dumbbell },
-  pets: { id: '8', name: 'Pet Friendly', icon: PawPrint },
+  wifi: { id: '1', name: 'Wi-Fi', icon: 'Wifi' },
+  parking: { id: '2', name: 'Parking', icon: 'Car' },
+  kitchen: { id: '3', name: 'Kitchen', icon: 'UtensilsCrossed' },
+  tv: { id: '4', name: 'TV', icon: 'Tv' },
+  ac: { id: '5', name: 'Air Conditioning', icon: 'Wind' },
+  fridge: { id: '6', name: 'Refrigerator', icon: 'Refrigerator' },
+  gym: { id: '7', name: 'Gym', icon: 'Dumbbell' },
+  pets: { id: '8', name: 'Pet Friendly', icon: 'PawPrint' },
 };
 
 const reviews: { [key: string]: Review[] } = {
