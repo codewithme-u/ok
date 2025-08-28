@@ -1,10 +1,14 @@
 import type { LucideIcon } from 'lucide-react';
 
+export type Role = 'CUSTOMER' | 'SELLER' | 'ADMIN';
+
 export type User = {
   id: string;
   name: string;
+  email: string;
+  password: string; // This will be the hashed password
   avatar: string;
-  role: 'CUSTOMER' | 'SELLER';
+  role: Role;
 };
 
 export type Amenity = {
