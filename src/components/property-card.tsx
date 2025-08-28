@@ -19,6 +19,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             alt={property.title}
             data-ai-hint="house exterior"
             fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <Badge variant="secondary" className="absolute top-2 right-2">{property.propertyType}</Badge>

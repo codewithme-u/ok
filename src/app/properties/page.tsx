@@ -1,5 +1,5 @@
 import { getProperties } from '@/lib/mock-data';
-import { PropertyCard } from '@/components/property-card';
+import dynamic from 'next/dynamic';
 import {
   Select,
   SelectContent,
@@ -10,6 +10,20 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const PropertyCard = dynamic(() => import('@/components/property-card').then(mod => mod.PropertyCard), {
+  loading: () => (
+      <div className="flex flex-col space-y-3">
+        <Skeleton className="h-[200px] w-full rounded-xl" />
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-4 w-1/2" />
+        </div>
+      </div>
+  ),
+  ssr: false,
+});
 
 
 export default function PropertiesPage() {

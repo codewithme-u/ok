@@ -1,12 +1,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, MapPin, Search } from 'lucide-react';
+import dynamic from 'next/dynamic';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { getFeaturedProperties } from '@/lib/mock-data';
-import { PropertyCard } from '@/components/property-card';
 import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const PropertyCard = dynamic(() => import('@/components/property-card').then(mod => mod.PropertyCard), {
+  loading: () => (
+      <div className="flex flex-col space-y-3">
+        <Skeleton className="h-[200px] w-full rounded-xl" />
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-4 w-1/2" />
+        </div>
+      </div>
+  ),
+  ssr: false,
+});
+
 
 export default function Home() {
   const featuredProperties = getFeaturedProperties();
@@ -19,6 +34,7 @@ export default function Home() {
           alt="Beautiful modern house"
           data-ai-hint="modern house exterior"
           fill
+          priority
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
